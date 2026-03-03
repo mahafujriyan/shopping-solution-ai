@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+import OutfitStudio from "@/components/OutfitStudio";
+
+const featureCards = [
+  {
+    title: "AI Background Removal",
+    text: "Automatically removes dress background using remove.bg for transparent overlays.",
+  },
+  {
+    title: "Live Outfit Controls",
+    text: "Drag, resize, and recolor dress layers with real-time HSL tuning.",
+  },
+  {
+    title: "Instant Export",
+    text: "Download your final preview as a high-quality PNG in one tap.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <main>
+      <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pb-8 pt-8 sm:px-6 md:grid-cols-[minmax(0,1fr)_400px] md:pt-12">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-600">Public Launch Edition</p>
+          <h1 className="mt-3 max-w-xl text-3xl font-semibold leading-tight text-[#111111] sm:text-5xl">
+            Try outfits virtually before you buy.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-4 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+            Shopping Solution AI lets shoppers upload their photo and dress image, generate a transparent outfit layer,
+            fine-tune color, and preview the final look in seconds.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/studio" className="rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#9333EA] px-5 py-3 text-sm font-semibold text-white">
+              Launch Studio
+            </Link>
+            <Link href="/pricing" className="rounded-xl border border-indigo-200 bg-white px-5 py-3 text-sm font-semibold text-indigo-700">
+              View Pricing
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <aside className="rounded-2xl bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.08)]">
+          <h2 className="text-lg font-semibold">How It Works</h2>
+          <ol className="mt-3 space-y-3 text-sm text-gray-600">
+            <li>1. Upload your photo</li>
+            <li>2. Upload dress image</li>
+            <li>3. Remove dress background</li>
+            <li>4. Reposition and recolor</li>
+            <li>5. Download final preview</li>
+          </ol>
+          <p className="mt-4 rounded-xl bg-indigo-50 p-3 text-xs text-indigo-700">
+            API-protected backend with input validation, rate limiting, and secure environment variables.
+          </p>
+        </aside>
+      </section>
+
+      <section className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-2 sm:px-6 md:grid-cols-3">
+        {featureCards.map((feature) => (
+          <article key={feature.title} className="rounded-2xl bg-white p-5 shadow-[0_8px_20px_rgba(0,0,0,0.08)]">
+            <h3 className="text-base font-semibold">{feature.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-gray-600">{feature.text}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+        <div className="mb-5 flex items-center justify-between">
+          <h2 className="text-2xl font-semibold">Live Studio</h2>
+          <Link href="/studio" className="text-sm font-semibold text-indigo-700">
+            Open full studio page
+          </Link>
         </div>
-      </main>
-    </div>
+        <OutfitStudio />
+      </section>
+    </main>
   );
 }
